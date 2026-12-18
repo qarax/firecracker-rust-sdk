@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **track_dirty_pages** | Option<**bool**> | Enable dirty page tracking. If this is enabled, then incremental guest memory snapshots can be created. These belong to diff snapshots, which contain, besides the microVM state, only the memory dirtied since a previous snapshot. Full snapshots each contain a full copy of the guest memory. | [optional][default to false]
 **vcpu_count** | **i32** | Number of vCPUs (either 1 or an even number) | 
 **huge_pages** | Option<**HugePages**> | Which huge pages configuration should be used to back guest memory. \"None\" uses regular 4K pages. \"Transparent\" enables THP via madvise(MADV_HUGEPAGE). \"2M\" uses explicit hugetlbfs 2MB pages. (enum: None, Transparent, 2M) | [optional][default to None]
+**pcie_hotplug_ports** | Option<**i32**> | Number of PCIe root ports to create. Each port accepts a single hot-plugged device, so this is the maximum number of devices that can be hot-plugged into the VM. Requires PCI to be enabled with the --enable-pci command line flag. | [optional]
+**mem_backend** | Option<[**models::MemoryBackend**](MemoryBackend.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

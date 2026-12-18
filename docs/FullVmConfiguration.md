@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **pmem** | Option<[**Vec<models::Pmem>**](Pmem.md)> | Configurations for all pmem devices. | [optional]
 **vsock** | Option<[**models::Vsock**](Vsock.md)> |  | [optional]
 **entropy** | Option<[**models::EntropyDevice**](EntropyDevice.md)> |  | [optional]
+**device_passthrough** | Option<[**Vec<models::DevicePassthrough>**](DevicePassthrough.md)> | Configurations for all device passthrough devices. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -13,7 +13,9 @@ docs/CpuTemplate.md
 docs/CpuidLeafModifier.md
 docs/CpuidRegisterModifier.md
 docs/DefaultApi.md
+docs/DevicePassthrough.md
 docs/Drive.md
+docs/DriveOverride.md
 docs/EnclaveConfig.md
 docs/EnclaveNumaNode.md
 docs/EntropyDevice.md
@@ -37,11 +39,13 @@ docs/PartialDrive.md
 docs/PartialNetworkInterface.md
 docs/PartialPmem.md
 docs/Pmem.md
+docs/PmemOverride.md
 docs/RateLimiter.md
 docs/SerialDevice.md
 docs/SnapshotCreateParams.md
 docs/SnapshotLoadParams.md
 docs/TokenBucket.md
+docs/UnplugParams.md
 docs/VcpuFeatures.md
 docs/Vm.md
 docs/Vsock.md
@@ -63,7 +67,9 @@ src/models/cpu_config.rs
 src/models/cpu_template.rs
 src/models/cpuid_leaf_modifier.rs
 src/models/cpuid_register_modifier.rs
+src/models/device_passthrough.rs
 src/models/drive.rs
+src/models/drive_override.rs
 src/models/enclave_config.rs
 src/models/enclave_numa_node.rs
 src/models/entropy_device.rs
@@ -88,11 +94,13 @@ src/models/partial_drive.rs
 src/models/partial_network_interface.rs
 src/models/partial_pmem.rs
 src/models/pmem.rs
+src/models/pmem_override.rs
 src/models/rate_limiter.rs
 src/models/serial_device.rs
 src/models/snapshot_create_params.rs
 src/models/snapshot_load_params.rs
 src/models/token_bucket.rs
+src/models/unplug_params.rs
 src/models/vcpu_features.rs
 src/models/vm.rs
 src/models/vsock.rs

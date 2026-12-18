@@ -6,6 +6,10 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_snapshot**](DefaultApi.md#create_snapshot) | **PUT** /snapshot/create | Creates a full or diff snapshot. Post-boot only.
 [**create_sync_action**](DefaultApi.md#create_sync_action) | **PUT** /actions | Creates a synchronous action.
+[**delete_guest_device_passthrough_by_id**](DefaultApi.md#delete_guest_device_passthrough_by_id) | **DELETE** /device-passthrough/{id} | Hot-unplugs a passthrough device. Post-boot only.
+[**delete_guest_drive_by_id**](DefaultApi.md#delete_guest_drive_by_id) | **DELETE** /drives/{drive_id} | Hot-unplugs a drive. Post-boot only.
+[**delete_guest_network_interface_by_id**](DefaultApi.md#delete_guest_network_interface_by_id) | **DELETE** /network-interfaces/{iface_id} | Hot-unplugs a network interface. Post-boot only.
+[**delete_guest_pmem_by_id**](DefaultApi.md#delete_guest_pmem_by_id) | **DELETE** /pmem/{id} | Hot-unplugs a pmem device. Post-boot only.
 [**describe_balloon_config**](DefaultApi.md#describe_balloon_config) | **GET** /balloon | Returns the current balloon device configuration.
 [**describe_balloon_hinting**](DefaultApi.md#describe_balloon_hinting) | **GET** /balloon/hinting/status | Returns the balloon hinting statistics, only if enabled pre-boot.
 [**describe_balloon_stats**](DefaultApi.md#describe_balloon_stats) | **GET** /balloon/statistics | Returns the latest balloon device statistics, only if enabled pre-boot.
@@ -31,6 +35,7 @@ Method | HTTP request | Description
 [**put_enclave_configuration**](DefaultApi.md#put_enclave_configuration) | **PUT** /enclave | Configures the Nitro Enclave options. Pre-boot only.
 [**put_entropy_device**](DefaultApi.md#put_entropy_device) | **PUT** /entropy | Creates an entropy device. Pre-boot only.
 [**put_guest_boot_source**](DefaultApi.md#put_guest_boot_source) | **PUT** /boot-source | Creates or updates the boot source. Pre-boot only.
+[**put_guest_device_passthrough_by_id**](DefaultApi.md#put_guest_device_passthrough_by_id) | **PUT** /device-passthrough/{id} | Creates or updates a passthrough device.
 [**put_guest_drive_by_id**](DefaultApi.md#put_guest_drive_by_id) | **PUT** /drives/{drive_id} | Creates or updates a drive. Pre-boot only.
 [**put_guest_network_interface_by_id**](DefaultApi.md#put_guest_network_interface_by_id) | **PUT** /network-interfaces/{iface_id} | Creates a network interface. Pre-boot only.
 [**put_guest_pmem_by_id**](DefaultApi.md#put_guest_pmem_by_id) | **PUT** /pmem/{id} | Creates or updates a pmem device. Pre-boot only.
@@ -88,6 +93,130 @@ Creates a synchronous action.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **info** | [**InstanceActionInfo**](InstanceActionInfo.md) |  | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_guest_device_passthrough_by_id
+
+> delete_guest_device_passthrough_by_id(id, body)
+Hot-unplugs a passthrough device. Post-boot only.
+
+Removes the passthrough device with the ID specified by the id path parameter. The device must have been placed behind a PCIe root port. When the optional force flag is not set, the detach is graceful; the guest is notified and Firecracker waits for a guest acknowledgement before actually removing the device. When force is set, then the device is removed immediately. In either case the DELETE request is non-blocking.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The id of the passthrough device | [required] |
+**body** | Option<[**UnplugParams**](UnplugParams.md)> | Hot-unplug properties |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_guest_drive_by_id
+
+> delete_guest_drive_by_id(drive_id, body)
+Hot-unplugs a drive. Post-boot only.
+
+Removes the drive with the ID specified by the drive_id path parameter. The device must have been placed behind a PCIe root port. When the optional force flag is not set, the detach is graceful; the guest is notified and Firecracker waits for a guest acknowledgement before actually removing the device. When force is set, then the device is removed immediately. In either case the DELETE request is non-blocking.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**drive_id** | **String** | The id of the guest drive | [required] |
+**body** | Option<[**UnplugParams**](UnplugParams.md)> | Hot-unplug properties |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_guest_network_interface_by_id
+
+> delete_guest_network_interface_by_id(iface_id, body)
+Hot-unplugs a network interface. Post-boot only.
+
+Removes the network interface with the ID specified by the iface_id path parameter. The device must have been placed behind a PCIe root port. When the optional force flag is not set, the detach is graceful; the guest is notified and Firecracker waits for a guest acknowledgement before actually removing the device. When force is set, then the device is removed immediately. In either case the DELETE request is non-blocking.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**iface_id** | **String** | The id of the guest network interface | [required] |
+**body** | Option<[**UnplugParams**](UnplugParams.md)> | Hot-unplug properties |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_guest_pmem_by_id
+
+> delete_guest_pmem_by_id(id, body)
+Hot-unplugs a pmem device. Post-boot only.
+
+Removes the pmem device with the ID specified by the id path parameter. The device must have been placed behind a PCIe root port. When the optional force flag is not set, the detach is graceful; the guest is notified and Firecracker waits for a guest acknowledgement before actually removing the device. When force is set, then the device is removed immediately. In either case the DELETE request is non-blocking.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The id of the guest pmem device | [required] |
+**body** | Option<[**UnplugParams**](UnplugParams.md)> | Hot-unplug properties |  |
 
 ### Return type
 
@@ -342,6 +471,8 @@ No authorization required
 
 > std::collections::HashMap<String, serde_json::Value> get_mmds()
 Get the MMDS data store.
+
+Disabled if `disable_host_get` is set in the MMDS configuration.
 
 ### Parameters
 
@@ -639,7 +770,7 @@ No authorization required
 > patch_vm(body)
 Updates the microVM state.
 
-Sets the desired state (Paused or Resumed) for the microVM.
+Sets the desired state (Paused or Resumed) for the microVM. While Paused, the vCPUs are paused and the VMM thread only serves API requests, so no device emulation runs.
 
 ### Parameters
 
@@ -814,6 +945,37 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## put_guest_device_passthrough_by_id
+
+> put_guest_device_passthrough_by_id(id, body)
+Creates or updates a passthrough device.
+
+Before boot, creates new passthrough device with ID specified by id parameter. If a device with the specified ID already exists, it updates device state based on new input. After boot, hot-plugs a new passthrough device behind a free PCIe root port. Updates of existing devices are not supported after boot.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The id of the passthrough device | [required] |
+**body** | [**DevicePassthrough**](DevicePassthrough.md) | passthrough device properties | [required] |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## put_guest_drive_by_id
 
 > put_guest_drive_by_id(drive_id, body)
@@ -970,7 +1132,7 @@ No authorization required
 > put_machine_configuration(body)
 Updates the Machine Configuration of the VM. Pre-boot only.
 
-Updates the Virtual Machine Configuration with the specified input. Firecracker starts with default values for vCPU count (=1) and memory size (=128 MiB). A KVM microVM supports at most 32 vCPUs. A Nitro Enclave VM's maximum depends on the underlying hardware, up to an arbitrary hard cap of 1024. The vCPU count is validated against the limit for the VM being started when the VM is started rather than at configuration time, so a count above it is rejected then. A vCPU count of zero, or an odd count with SMT enabled, is still rejected at configuration time. With SMT enabled, the vCPU count is required to be either 1 or an even number; otherwise there are no restrictions regarding the vCPU count. If 2M hugetlbfs pages are specified, then `mem_size_mib` must be a multiple of 2. If any of the parameters has an incorrect value, the whole update fails. All parameters that are optional and are not specified are set to their default values (smt = false, track_dirty_pages = false, cpu_template = None, huge_pages = None).
+Updates the Virtual Machine Configuration with the specified input. Firecracker starts with default values for vCPU count (=1) and memory size (=128 MiB). A KVM microVM supports at most 64 vCPUs. A Nitro Enclave VM's maximum depends on the underlying hardware, up to an arbitrary hard cap of 1024. The vCPU count is validated against the limit for the VM being started when the VM is started rather than at configuration time, so a count above it is rejected then. A vCPU count of zero, or an odd count with SMT enabled, is still rejected at configuration time. With SMT enabled, the vCPU count is required to be either 1 or an even number; otherwise there are no restrictions regarding the vCPU count. If 2M hugetlbfs pages are specified, then `mem_size_mib` must be a multiple of 2. If any of the parameters has an incorrect value, the whole update fails. All parameters that are optional and are not specified are set to their default values (smt = false, track_dirty_pages = false, cpu_template = None, huge_pages = None).
 
 ### Parameters
 
